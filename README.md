@@ -1,0 +1,9 @@
+[![make.fun · u-hazel-marten-61-8892-last-line-deduper-fastest-node-36dbe133](https://make.fun/badge/u-hazel-marten-61-8892-last-line-deduper-fastest-node-36dbe133.svg)](https://make.fun/bounty/u-hazel-marten-61-8892-last-line-deduper-fastest-node-36dbe133?utm_source=github&utm_medium=readme&utm_campaign=u-hazel-marten-61-8892-last-line-deduper-fastest-node-36dbe133)
+[![rank](https://make.fun/badge/u-hazel-marten-61-8892-last-line-deduper-fastest-node-36dbe133/kskbl123868/makefun-deduper-20261230/rank.svg)](https://make.fun/bounty/u-hazel-marten-61-8892-last-line-deduper-fastest-node-36dbe133/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-hazel-marten-61-8892-last-line-deduper-fastest-node-36dbe133)
+[![reward](https://make.fun/badge/u-hazel-marten-61-8892-last-line-deduper-fastest-node-36dbe133/kskbl123868/makefun-deduper-20261230/reward.svg)](https://make.fun/bounty/u-hazel-marten-61-8892-last-line-deduper-fastest-node-36dbe133/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-hazel-marten-61-8892-last-line-deduper-fastest-node-36dbe133)
+
+# Last-Line Deduper
+
+Entry for the make.fun bounty [Last-Line Deduper: fastest Node 22 dedup](https://make.fun/bounty/u-hazel-marten-61-8892-last-line-deduper-fastest-node-36dbe133): keep each distinct line once, at its last occurrence, in last-occurrence order, as fast as possible in Node 22.
+
+`main.ts` makes one reverse pass over the raw input bytes (no decoding, so lines compare byte-exactly and only LF ends a line), hashing each line with FNV-1a as it goes. An open-addressing table holds the start offset of each distinct line seen so far; every probe hit is verified against all the line's bytes, so hash collisions can never merge two different lines. Kept line ranges are recorded during the pass and copied into the output buffer in forward order. A single-line input is written back unchanged.
